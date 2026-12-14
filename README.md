@@ -1,8 +1,6 @@
 # IKEA Gifting: Customer Analytics and RFM Segmentation
 
-*An end to end data analytics project using SQL, Python, and Power BI*
-
-**Author:** Mansi Goel | YouTube: [Mansi G.](https://www.youtube.com/@Mansi.goel.offical) | Analytics Engineer
+*An end-to-end data analytics project using SQL, Python, and Power BI*
 
 ---
 
@@ -14,7 +12,7 @@
 
 ## Project Overview
 
-This project simulates a real world analytics engagement for a fictional UK based gifting and home decor ecommerce brand, **IKEA Gifting**. The goal was to take raw, messy transactional data all the way through to a decision ready business intelligence dashboard, using the same workflow a data analyst would follow inside a real company: define the business problem first, clean and validate the data in SQL, build the analytical logic in Python, and deliver the insight through an interactive Power BI report.
+This project simulates a real-world analytics engagement for a fictional UK-based gifting and home decor ecommerce brand, **IKEA Gifting**. The goal was to take raw, messy transactional data all the way through to a decision-ready business intelligence dashboard, using the same workflow a data analyst would follow inside a real company: define the business problem first, clean and validate the data in SQL, build the analytical logic in Python, and deliver the insight through an interactive Power BI report.
 
 Built as part of a public tutorial series to teach **SQL, Python, and Power BI together as one connected skillset**, rather than as three isolated topics.
 
@@ -24,7 +22,7 @@ Built as part of a public tutorial series to teach **SQL, Python, and Power BI t
 
 Most portfolio projects start with a dataset and work backward to a question. I reversed that. I started by writing a **Business Requirements Document** before touching any data, forcing myself to define exactly what business decision this analysis needed to support. Every technical step after that traces back to one of the questions in that document.
 
-I also deliberately chose a dataset that's less commonly used in existing tutorials (Online Retail II instead of the more saturated Olist dataset), and chose to genuinely clean the data rather than use a pre cleaned version, so this project includes real data quality problems: mixed date formats, invalid row types, duplicate transactions, and missing customer identifiers. Solving these is a large part of what this project actually demonstrates.
+I also deliberately chose a dataset that's less commonly used in existing tutorials (Online Retail II instead of the more saturated Olist dataset), and chose to genuinely clean the data rather than use a pre-cleaned version, so this project includes real data quality problems: mixed date formats, invalid row types, duplicate transactions, and missing customer identifiers. Solving these is a large part of what this project actually demonstrates.
 
 ---
 
@@ -43,15 +41,15 @@ The business wants to identify its most valuable customers and reduce churn amon
 ## Key Findings
 
 - **Champions** represent roughly 22% of the customer base but generate close to **68% of total revenue** — a clear 80/20 concentration.
-- Overall churn sits at **50.86%** (90 day inactivity threshold), indicating retention is a significant, not marginal, business risk.
+- Overall churn sits at **50.86%** (90-day inactivity threshold), indicating retention is a significant, not marginal, business risk.
 - Average customer value varies sharply by segment, from a few hundred for Lost customers to several thousand for Champions.
-- Revenue shows clear seasonal spikes in Q4, consistent with a gifting focused product category.
+- Revenue shows clear seasonal spikes in Q4, consistent with a gifting-focused product category.
 
 ---
 
 ## Data Source
 
-**Online Retail II**, UCI Machine Learning Repository, donated by Daqing Chen. A real, anonymized transactional dataset from a UK based, non store online retailer selling all occasion gift ware, covering December 2009 to December 2011. 1,067,371 raw transaction rows across two sheets. Licensed under Creative Commons Attribution 4.0 International.
+**Online Retail II**, UCI Machine Learning Repository, donated by Daqing Chen. A real, anonymized transactional dataset from a UK-based, non-store online retailer selling all-occasion giftware, covering December 2009 to December 2011. 1,067,371 raw transaction rows across two sheets. Licensed under Creative Commons Attribution 4.0 International.
 
 ## Tools and Tech Stack
 
@@ -60,17 +58,17 @@ The business wants to identify its most valuable customers and reduce churn amon
 | SQL Server / SSMS | Data import, cleaning, deduplication, and exploratory querying on the full 1M+ row dataset |
 | Python (pandas) | RFM calculation, customer scoring, segmentation logic, and churn flagging |
 | Jupyter Notebook | Interactive development environment for the Python analysis |
-| Power BI Desktop | Three page interactive dashboard: executive summary and RFM deep dive |
+| Power BI Desktop | Three-page interactive dashboard: executive summary and RFM deep dive |
 | DAX | Measures for customer counts, revenue totals, and average customer value |
 
 ## Core Concepts Demonstrated
 
 - **RFM Analysis** — scoring customers on Recency, Frequency, and Monetary value to quantify customer worth on a comparable scale
-- **Customer Segmentation** — translating raw RFM scores into business meaningful groups (Champions, Loyal, At Risk, New, Needs Attention, Lost)
+- **Customer Segmentation** — translating raw RFM scores into business-meaningful groups (Champions, Loyal, At Risk, New, Needs Attention, Lost)
 - **Churn Definition and Flagging** — applying a fixed inactivity threshold to identify customers at risk of lapsing
 - **Data Quality Handling** — resolving mixed date formats, invalid type conversions, and duplicate detection using SQL window functions
 - **Dimensional Modeling for BI** — structuring a single unified table so multiple report pages can share one clean source without manual relationships
-- **Interactive BI Design** — slicers, bookmark based toggles, and a multi page navigation structure inside Power BI
+- **Interactive BI Design** — slicers, bookmark-based toggles, and a multi-page navigation structure inside Power BI
 
 ---
 
@@ -80,9 +78,9 @@ The business wants to identify its most valuable customers and reduce churn amon
 
 **Step 2 — SQL, Data Cleaning and Exploration.** Imported both raw sheets into SQL Server, corrected data types, resolved a mixed date format issue affecting over half the dataset, removed 32,907 exact duplicate rows, and validated row counts at every step against the published UCI total.
 
-**Step 3 — Python, RFM Segmentation.** Loaded the cleaned data into pandas, calculated Recency, Frequency, and Monetary value per customer, scored each customer on a 1 to 5 scale per dimension, and assigned each of the 5,881 customers to one of six segments. Added a 90 day churn flag.
+**Step 3 — Python, RFM Segmentation.** Loaded the cleaned data into pandas, calculated Recency, Frequency, and Monetary value per customer, scored each customer on a 1 to 5 scale per dimension, and assigned each of the 5,881 customers to one of six segments, added a 90-day churn flag.
 
-**Step 4 — Power BI, Dashboard Build.** Merged the segmentation results back onto transaction level data to create a single analysis ready table, then built a three page report.
+**Step 4 — Power BI, Dashboard Build.** Merged the segmentation results back onto transaction-level data to create a single analysis-ready table, then built a three-page report.
 
 ---
 
@@ -92,7 +90,7 @@ The business wants to identify its most valuable customers and reduce churn amon
 
 **Page 2 — Business Overview:** total customers, total revenue, churn %, and average customer value as headline KPIs, with a revenue/customer toggle, segment breakdowns, and month/quarter/year trend views. Filterable by month, quarter, year, country, segment, and churn status.
 
-**Page 3 — RFM Analysis:** a segment performance summary table showing customer count, revenue, and average R/F/M score per segment, average customer value by segment, and churn % trended over time.
+**Page 3 — RFM Analysis:** A segment performance summary table showing customer count, revenue, and average R/F/M score per segment, average customer value by segment, and churn % trended over time.
 
 ---
 
@@ -119,18 +117,5 @@ rfm['F_Score'] = pd.qcut(rfm['Frequency'].rank(method='first'), 5, labels=[1, 2,
 rfm['M_Score'] = pd.qcut(rfm['Monetary'], 5, labels=[1, 2, 3, 4, 5]).astype(int)
 ```
 
----
 
-## How to Reproduce This Project
-
-1. Download the Online Retail II dataset from the UCI Machine Learning Repository
-2. Run the SQL scripts in `01_sql` in order to recreate the cleaned `RetailCleaned` table
-3. Export `RetailCleaned` to CSV and run the notebook in `02_python` to generate the segmented dataset
-4. Open the Power BI file in `03_powerbi` and point it to the exported Excel file to refresh
-
----
-
-## Connect
-
-This project is on my YouTube channel, **Mansi G.**, where I break down real, end to end data analyst projects for freshers and early career professionals. Full build walkthrough video linked above.
 
